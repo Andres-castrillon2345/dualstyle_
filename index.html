@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DualStyle | Alta Costura y Moda Urbana Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES DE DISEÑO (Paleta Solicitada) --- */
+        :root {
+            --negro-principal: #0b0b0b;
+            --negro-suave: #161616;
+            --dorado: #d4af37;
+            --dorado-brillo: #f3e5ab;
+            --rosa-pastel: #ffd1dc;
+            --rosa-oscuro: #ffb6c1;
+            --blanco: #ffffff;
+            --gris-claro: #f8f9fa;
+            --sombra-suave: rectangle 0px 10px 30px rgba(0, 0, 0, 0.08);
+            --sombra-tarjeta: 0 15px 35px rgba(0,0,0,0.1);
+            --borde-redondeado: 16px;
+            --transicion: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- ESTILOS GENERALES Y RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--blanco);
+            color: var(--negro-principal);
+            overflow-x: hidden;
+        }
+
+        /* --- ELEMENTOS DE ANIMACIÓN SCROLL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transicion);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(11, 11, 11, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transicion);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icono {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--dorado), var(--rosa-pastel));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: var(--negro-principal);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .logo-texto {
+            color: var(--blanco);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .logo-texto span {
+            color: var(--dorado);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transicion);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--rosa-pastel);
+            transition: var(--transicion);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--rosa-pastel);
+        }
+
+        .cta-header {
+            background: linear-gradient(135deg, var(--dorado), var(--dorado-brillo));
+            color: var(--negro-principal);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            transition: var(--transicion);
+        }
+
+        .cta-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, var(--dorado), var(--rosa-pastel));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: var(--gris-claro);
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: var(--blanco);
+            color: var(--negro-principal);
+            padding: 15px 35px;
+            border-radius: var(--borde-redondeado);
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--sombra-suave);
+            transition: var(--transicion);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--rosa-pastel);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--dorado);
+            color: var(--blanco);
+            padding: 15px 35px;
+            border-radius: var(--borde-redondeado);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transicion);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--dorado);
+            color: var(--negro-principal);
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIÓN SEPARADORA INTERACTIVA --- */
+        .separador-premium {
+            background-color: var(--negro-principal);
+            color: var(--blanco);
+            padding: 60px 5%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            border-top: 2px solid var(--dorado);
+            border-bottom: 2px solid var(--rosa-pastel);
+        }
+
+        .metrica-item {
+            text-align: center;
+        }
+
+        .metrica-item h3 {
+            font-size: 40px;
+            color: var(--dorado);
+            font-weight: 800;
+        }
+
+        .metrica-item p {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--rosa-pastel);
+            margin-top: 5px;
+        }
+
+        /* --- SECCIÓN CATÁLOGO --- */
+        #catalogo {
+            padding: 100px 5%;
+            background-color: var(--gris-claro);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(to right, var(--dorado), var(--rosa-pastel));
+            position: absolute;
+            bottom: -10px;
+            left: 20%;
+            border-radius: 10px;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        .filtro-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .filtro-btn {
+            background-color: var(--blanco);
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transicion);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .filtro-btn.active, .filtro-btn:hover {
+            background-color: var(--negro-principal);
+            color: var(--blanco);
+            border-color: var(--negro-principal);
+        }
+
+        .grid-catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .tarjeta-prenda {
+            background-color: var(--blanco);
+            border-radius: var(--borde-redondeado);
+            overflow: hidden;
+            box-shadow: var(--sombra-tarjeta);
+            transition: var(--transicion);
+            position: relative;
+        }
+
+        .tarjeta-prenda:hover {
+            transform: translateY(-10px);
+        }
+
+        .img-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+
+        .tarjeta-prenda:hover .img-container img {
+            transform: scale(1.08);
+        }
+
+        .badge-categoria {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: rgba(11, 11, 11, 0.85);
+            color: var(--rosa-pastel);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--dorado);
+        }
+
+        .info-prenda {
+            padding: 25px;
+        }
+
+        .info-prenda h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .info-prenda .precio {
+            font-size: 18px;
+            color: var(--dorado);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .btn-cotizar-item {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--negro-suave);
+            color: var(--blanco);
+            padding: 12px 0;
+            border-radius: var(--borde-redondeado);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transicion);
+            border: 1px solid transparent;
+        }
+
+        .btn-cotizar-item:hover {
+            background-color: transparent;
+            color: var(--negro-principal);
+            border-color: var(--negro-principal);
+        }
+
+        /* --- SECCIÓN COTIZADOR --- */
+        #cotizador {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, var(--negro-principal), var(--negro-suave));
+            color: var(--blanco);
+        }
+
+        .cotizador-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .cotizador-info h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cotizador-info h2 span {
+            color: var(--rosa-pastel);
+        }
+
+        .cotizador-info p {
+            color: #aaa;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .form-cotizador {
+            background-color: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: var(--borde-redondeado);
+            border: 1px solid rgba(214, 175, 55, 0.2);
+            box-shadow: var(--sombra-tarjeta);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--rosa-pastel);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--blanco);
+            font-size: 15px;
+            transition: var(--transicion);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--dorado);
+            outline: none;
+        }
+
+        .resultado-cotizacion {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--dorado);
+            display: none;
+        }
+
+        .resultado-cotizacion h4 {
+            color: var(--dorado-brillo);
+            margin-bottom: 5px;
+        }
+
+        .btn-enviar-cotizacion {
+            width: 100%;
+            background: linear-gradient(135deg, var(--dorado), var(--dorado-brillo));
+            color: var(--negro-principal);
+            border: none;
+            padding: 15px;
+            border-radius: var(--borde-redondeado);
+            font-weight: 800;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transicion);
+            margin-top: 15px;
+        }
+
+        .btn-enviar-cotizacion:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- SECCIÓN CONTACTO Y CAPTACIÓN --- */
+        #contacto {
+            padding: 100px 5%;
+            background-color: var(--blanco);
+        }
+
+        .contacto-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter-box {
+            background-color: var(--rosa-pastel);
+            padding: 50px;
+            border-radius: var(--borde-redondeado);
+            box-shadow: var(--sombra-tarjeta);
+        }
+
+        .newsletter-box h3 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .newsletter-box p {
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+        .input-group-nl {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group-nl input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: var(--borde-redondeado);
+            font-size: 15px;
+        }
+
+        .input-group-nl button {
+            background-color: var(--negro-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 0 30px;
+            border-radius: var(--borde-redondeado);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+        }
+
+        .input-group-nl button:hover {
+            background-color: var(--negro-suave);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--negro-principal);
+            color: var(--blanco);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: var(--dorado);
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+
+        .footer-col ul a:hover {
+            color: var(--rosa-pastel);
+            padding-left: 5px;
+        }
+
+        .redes-sociales {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .redes-sociales a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--blanco);
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+
+        .redes-sociales a:hover {
+            background-color: var(--dorado);
+            color: var(--negro-principal);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 968px) {
+            nav, .cta-header {
+                display: none;
+            }
+            
+            .cotizador-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .input-group-nl {
+                flex-direction: column;
+            }
+            
+            .input-group-nl button {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icono">DS</div>
+            <div class="logo-texto">DUAL<span>STYLE</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#cotizador">Cotizador</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+        <a href="#cotizador" class="cta-header">Cotizar Ahora</a>
+    </header>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>Sintonía Perfecta Entre <br><span>Elegancia y Confort</span></h1>
+            <p>Descubre la nueva colección mixta que redefine el concepto de moda urbana y alta costura contemporánea.</p>
+            <div class="hero-btns">
+                <a href="#catalogo" class="btn-primary">Ver Colección</a>
+                <a href="#cotizador" class="btn-secondary">Diseño a Medida</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="separador-premium">
+        <div class="metrica-item">
+            <h3>+15k</h3>
+            <p>Clientes Felices</p>
+        </div>
+        <div class="metrica-item">
+            <h3>100%</h3>
+            <p>Materiales Premium</p>
+        </div>
+        <div class="metrica-item">
+            <h3>24h</h3>
+            <p>Soporte de Estilo</p>
+        </div>
+    </section>
+
+    <section id="catalogo">
+        <div class="section-header reveal">
+            <h2>Colección Vanguardia</h2>
+            <p>Explora nuestras prendas exclusivas diseñadas para adaptarse a cualquier estilo y género.</p>
+        </div>
+
+        <div class="filtro-container reveal">
+            <button class="filtro-btn active" onclick="filtrar('todos')">Todos</button>
+            <button class="filtro-btn" onclick="filtrar('casual')">Casual</button>
+            <button class="filtro-btn" onclick="filtrar('formal')">Sastrería</button>
+            <button class="filtro-btn" onclick="filtrar('accesorios')">Accesorios</button>
+        </div>
+
+        <div class="grid-catalogo reveal">
+            <div class="tarjeta-prenda" data-categoria="formal">
+                <div class="img-container">
+                    <span class="badge-categoria">Sastrería</span>
+                    <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=600&auto=format&fit=crop" alt="Blazer Premium">
+                </div>
+                <div class="info-prenda">
+                    <h3>Blazer Estructurado Ivory</h3>
+                    <p class="precio">$120.00 USD</p>
+                    <a href="#cotizador" class="btn-cotizar-item" onclick="seleccionarPrenda('Blazer Estructurado Ivory', 120)">Cotizar Prenda</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-prenda" data-categoria="casual">
+                <div class="img-container">
+                    <span class="badge-categoria">Casual</span>
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop" alt="Chaqueta de Cuero">
+                </div>
+                <div class="info-prenda">
+                    <h3>Chaqueta Icon Cyberpunk</h3>
+                    <p class="precio">$180.00 USD</p>
+                    <a href="#cotizador" class="btn-cotizar-item" onclick="seleccionarPrenda('Chaqueta Icon Cyberpunk', 180)">Cotizar Prenda</a>
+                </div>
+            </div>
+
+            <div class="tarjeta-prenda" data-categoria="accesorios">
+                <div class="img-container">
+                    <span class="badge-categoria">Accesorios</span>
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=600&auto=format&fit=crop" alt="Bolso de Lujo">
+                </div>
+                <div class="info-prenda">
+                    <h3>Bolso Tote Piel y Oro</h3>
+                    <p class="precio">$250.00 USD</p>
+                    <a href="#cotizador" class="btn-cotizar-item" onclick="seleccionarPrenda('Bolso Tote Piel y Oro', 250)">Cotizar Prenda</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cotizador">
+        <div class="cotizador-wrapper">
+            <div class="cotizador-info reveal">
+                <h2>Crea tu Presupuesto <br><span>en Tiempo Real</span></h2>
+                <p>Selecciona tus prendas base, añade acabados o personalizaciones corporativas/por volumen y obtén un estimado al instante para tu orden.</p>
+                <div style="display: flex; gap: 20px; align-items: center; margin-top: 10px;">
+                    <i class="fa-solid fa-gem" style="color: var(--dorado); font-size: 30px;"></i>
+                    <div>
+                        <h4 style="color: var(--blanco);">Acabados de Alta Costura</h4>
+                        <p style="font-size: 14px; color: #888; margin: 0;">Empaque premium y costuras reforzadas incluidas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-cotizador reveal">
+                <form id="formCotizar" onsubmit="procesarCotizacion(event)">
+                    <div class="form-group">
+                        <label for="prenda">Prenda Base Seleccionada</label>
+                        <select id="prenda" onchange="calcularTotal()">
+                            <option value="0" data-precio="0">-- Selecciona una opción --</option>
+                            <option value="blazer" data-precio="120">Blazer Estructurado Ivory ($120 USD)</option>
+                            <option value="chaqueta" data-precio="180">Chaqueta Icon Cyberpunk ($180 USD)</option>
+                            <option value="bolso" data-precio="250">Bolso Tote Piel y Oro ($250 USD)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cantidad">Cantidad de Unidades</label>
+                        <input type="number" id="cantidad" min="1" value="1" oninput="calcularTotal()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="personalizacion">Tipo de Personalización</label>
+                        <select id="personalizacion" onchange="calcularTotal()">
+                            <option value="ninguna">Ninguna (Estándar)</option>
+                            <option value="Bordado">Bordado Personalizado (+ $15 USD por unidad)</option>
+                            <option value="Ajuste">Ajuste de Medidas Láser (+ $30 USD por unidad)</option>
+                        </select>
+                    </div>
+
+                    <div class="resultado-cotizacion" id="resultadoCaja">
+                        <h4>Estimación Total:</h4>
+                        <p id="precioEstimado" style="font-size: 24px; font-weight: 800; color: var(--blanco);"></p>
+                        <span style="font-size: 11px; color: var(--dorado);">*Descuento por volumen aplicado si aplica (+10 unidades)</span>
+                    </div>
+
+                    <button type="submit" class="btn-enviar-cotizacion">Enviar Cotización a un Asesor</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <div class="contacto-container reveal">
+            <div class="newsletter-box">
+                <h3>Únete al Club DualStyle</h3>
+                <p>Déjanos tu correo para recibir acceso prioritario a colecciones cápsula exclusivas y un 10% de descuento en tu primer pedido.</p>
+                <form onsubmit="alert('¡Gracias por suscribirte! Tu código de descuento va en camino.'); return false;">
+                    <div class="input-group-nl">
+                        <input type="email" placeholder="Tu correo electrónico empresarial o personal" required>
+                        <button type="submit">Suscribirme</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo-container" style="margin-bottom: 20px;">
+                    <div class="logo-icono">DS</div>
+                    <div class="logo-texto">DUAL<span>STYLE</span></div>
+                </div>
+                <p style="color: #aaa; font-size: 14px; line-height: 1.6;">Innovación, adaptabilidad y simetría estética en cada hilo.</p>
+                <div class="redes-sociales">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#catalogo">Catálogo</a></li>
+                    <li><a href="#cotizador">Cotizador</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Info</h4>
+                <ul>
+                    <li><a href="#">Términos de Servicio</a></li>
+                    <li><a href="#">Políticas de Envío</a></li>
+                    <li><a href="#">Sostenibilidad</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 DUALSTYLE Corporation. Todos los derechos reservados. Diseñado para un impacto digital premium.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- ANIMACIÓN AL HACER SCROLL (Scroll Reveal) ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Ejecución inicial por si hay elementos visibles al cargar
+        reveal();
+
+        // --- FILTRO DEL CATÁLOGO INTERACTIVO ---
+        function filtrar(categoria) {
+            // Cambiar estado activo de botones
+            const botones = document.querySelectorAll('.filtro-btn');
+            botones.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filtrar las tarjetas
+            const tarjetas = document.querySelectorAll('.tarjeta-prenda');
+            tarjetas.forEach(tarjeta => {
+                if (categoria === 'todos' || tarjeta.getAttribute('data-categoria') === categoria) {
+                    tarjeta.style.display = 'block';
+                } else {
+                    tarjeta.style.display = 'none';
+                }
+            });
+        }
+
+        // --- LÓGICA DEL INTERACTIVO DE COTIZACIÓN ---
+        function seleccionarPrenda(nombrePrenda, precio) {
+            const selectPrenda = document.getElementById('prenda');
+            // Mapeo simple para activar el selector
+            if(nombrePrenda.includes('Blazer')) selectPrenda.value = 'blazer';
+            if(nombrePrenda.includes('Chaqueta')) selectPrenda.value = 'chaqueta';
+            if(nombrePrenda.includes('Bolso')) selectPrenda.value = 'bolso';
+            
+            calcularTotal();
+        }
+
+        function calcularTotal() {
+            const selectPrenda = document.getElementById('prenda');
+            const cantidadInput = document.getElementById('cantidad');
+            const selectPersonalizacion = document.getElementById('personalizacion');
+            const cajaResultado = document.getElementById('resultadoCaja');
+            const textoPrecio = document.getElementById('precioEstimado');
+
+            const optionSeleccionada = selectPrenda.options[selectPrenda.selectedIndex];
+            let precioBase = parseFloat(optionSeleccionada.getAttribute('data-precio')) || 0;
+            let cantidad = parseInt(cantidadInput.value) || 1;
+
+            if (precioBase === 0) {
+                cajaResultado.style.display = 'none';
+                return;
+            }
+
+            // Añadir costos de personalización
+            let costoExtra = 0;
+            if (selectPersonalizacion.value === 'Bordado') costoExtra = 15;
+            if (selectPersonalizacion.value === 'Ajuste') costoExtra = 30;
+
+            let totalPorUnidad = precioBase + costoExtra;
+            let totalBruto = totalPorUnidad * cantidad;
+
+            // Descuento por volumen corporativo (ej: más de 10 unidades obtienen un 15% de descuento)
+            if (cantidad >= 10) {
+                totalBruto = totalBruto * 0.85;
+            }
+
+            textoPrecio.innerText = `$${totalBruto.toFixed(2)} USD`;
+            cajaResultado.style.display = 'block';
+        }
+
+        function procesarCotizacion(e) {
+            e.preventDefault();
+            const selectPrenda = document.getElementById('prenda');
+            if(selectPrenda.value === "0") {
+                alert("Por favor selecciona una prenda válida para cotizar.");
+                return;
+            }
+            alert("¡Cotización procesada con éxito! Un asesor de estilo de DUALSTYLE se pondrá en contacto contigo en las próximas 2 horas.");
+        }
+    </script>
+</body>
+</html>
